@@ -1,0 +1,6 @@
+proxmoxer>=2.0
+requests
+pywebview
+pyyaml
+PySide6
+qtpy

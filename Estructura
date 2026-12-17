@@ -1,0 +1,16 @@
+proxmox-health-gui/
+├── main.py                  # Entrada, ventana PyWebView
+├── api.py                   # Puente JS ↔ Python
+├── config.yaml              # Configuración (no subir a Git)
+├── config.example.yaml      # Plantilla de configuración
+├── core/
+│   ├── base_module.py       # Clase base HealthModule
+│   ├── registry.py          # Registro de los 25 módulos
+│   ├── pve_client.py        # Cliente PVE (proxmoxer)
+│   ├── pbs_client.py        # Cliente PBS (requests)
+│   └── alert_engine.py      # Motor de alertas
+├── modules/                 # 25 módulos de monitorización
+└── ui/
+    ├── index.html
+    ├── app.js
+    └── style.css
