@@ -7,9 +7,9 @@ class AuditoriaDeriva(HealthModule):
     name = "auditoria_deriva"
     category = "Deriva Inventario"
 
-    def __init__(self, pve, pbs, thresholds, state_path=".baseline_inventory.json"):
-        super().__init__(pve, pbs, thresholds)
-        self.state_path = state_path
+    def __init__(self, pve, pbs, thresholds, ssh_cfg=None):
+        super().__init__(pve, pbs, thresholds, ssh_cfg)
+        self.state_path = ".baseline_inventory.json"
 
     def _load_baseline(self):
         if not os.path.exists(self.state_path):
