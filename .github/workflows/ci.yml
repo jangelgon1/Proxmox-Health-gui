@@ -47,19 +47,21 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pyinstaller
+          pip install pyinstaller pythonnet
 
       - name: Build with PyInstaller
         shell: bash
         run: |
           pyinstaller main.py \
-            --add-data "${{ matrix.add_data_flag }}" \
+            --add-data "ui:ui" \
             --add-data "assets:assets" \
             ${{ matrix.icon_flag }} \
             --hidden-import proxmoxer.backends.https \
             --hidden-import clr \
             --hidden-import pythonnet \
             --hidden-import clr_loader \
+            --collect-all pythonnet \
+            --collect-all clr_loader \
             --onefile \
             --name "${{ matrix.pyinstaller_name }}"
 
