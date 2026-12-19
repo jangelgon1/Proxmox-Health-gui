@@ -1,4 +1,28 @@
+<div align="center">
+
 # Proxmox Health GUI
+
+**Monitorización de salud para clústeres Proxmox VE 9.x y Proxmox Backup Server**
+
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey.svg)]()
+[![GUI](https://img.shields.io/badge/GUI-PyWebView%20%2B%20Qt-4fc3f7.svg)]()
+[![Web](https://img.shields.io/badge/web-FastAPI%20%2B%20API%20Key-009688.svg?logo=fastapi&logoColor=white)](web_server.py)
+[![Modules](https://img.shields.io/badge/modules-50%2B-orange.svg)](modules/)
+
+<!-- Badges dinámicos (descomenta cuando publiques en GitHub) -->
+<!--
+[![GitHub release](https://img.shields.io/github/v/release/jangelgon1/Proxmox-Health-gui.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/releases)
+[![GitHub stars](https://img.shields.io/github/stars/jangelgon1/Proxmox-Health-gui.svg?style=social)](https://github.com/jangelgon1/Proxmox-Health-gui/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/jangelgon1/Proxmox-Health-gui.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/issues)
+[![Last commit](https://img.shields.io/github/last-commit/jangelgon1/Proxmox-Health-gui.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/commits/main)
+-->
+
+</div>
+
+---
 
 Aplicación de escritorio y servidor web ligero para monitorizar el estado de salud de un clúster de **Proxmox VE 9.x** y un servidor **Proxmox Backup Server (PBS)**.
 
@@ -40,5 +64,5 @@ Inspirada en la filosofía de *VMware-HealthGUI*: sondeo activo de la API REST, 
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/tu-usuario/proxmox-health-gui.git
+git clone https://github.com/jangelgon1/Proxmox-Health-gui.git
 cd proxmox-health-gui
