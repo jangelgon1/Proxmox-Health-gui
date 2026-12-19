@@ -4,6 +4,9 @@ import yaml
 import webview
 from api import Api
 
+APP_NAME = "Proxmox Health GUI"
+APP_VERSION = "1.1.0"
+
 
 def app_dir():
     """Directorio base para archivos de configuración (junto al ejecutable si está empaquetado)."""
@@ -13,7 +16,7 @@ def app_dir():
 
 
 def resource_path(relative):
-    """Ruta de recursos empaquetados (ui/) compatible con PyInstaller --onefile."""
+    """Ruta de recursos empaquetados (ui/, assets/) compatible con PyInstaller --onefile."""
     if getattr(sys, "frozen", False):
         return os.path.join(sys._MEIPASS, relative)
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), relative)
@@ -30,7 +33,7 @@ def main():
     api = Api(config)
 
     window = webview.create_window(
-        "Proxmox Health GUI",
+        f"{APP_NAME} v{APP_VERSION}",
         resource_path(os.path.join("ui", "index.html")),
         js_api=api,
         width=1280,
@@ -38,6 +41,8 @@ def main():
         resizable=True,
         maximized=True,
     )
+
+    # Evita el intento de cargar GTK en Linux y usa Qt (PySide6) directamente
     webview.start(gui="qt", debug=False)
 
 

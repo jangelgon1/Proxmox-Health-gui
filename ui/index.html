@@ -7,11 +7,19 @@
 </head>
 <body>
 <header>
-    <h1>Proxmox Health</h1>
+    <h1>Proxmox Health <span id="app-version" class="version"></span></h1>
     <div id="timestamp">Cargando...</div>
 </header>
-<nav id="tabs"></nav>
-<main id="module-content"></main>
+
+<div class="layout">
+    <aside id="sidebar">
+        <div id="theme-list"></div>
+    </aside>
+    <main id="module-content">
+        <p class="loading">Selecciona un módulo en el menú lateral.</p>
+    </main>
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>

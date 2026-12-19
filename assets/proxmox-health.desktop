@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Proxmox Health GUI
+Comment=Monitorización de Proxmox VE y PBS
+Exec=/home/jangelgon/Documentos/APLICACIONES/proxmox-health-gui\ /dist/proxmox-health
+Icon=/home/jangelgon/Documentos/APLICACIONES/proxmox-health-gui\ /assets/Proxmox1.png
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=proxmox-health
