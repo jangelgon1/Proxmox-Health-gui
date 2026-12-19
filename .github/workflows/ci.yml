@@ -1,22 +1,98 @@
-name: CI
+name: Build Executables
 
 on:
   push:
-    branches: [ main ]
-  pull_request:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  syntax:
-    runs-on: ubuntu-latest
+  build:
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: proxmox-health-windows.exe
+            pyinstaller_name: proxmox-health.exe
+            add_data_flag: "ui;ui"
+            icon_flag: "--icon assets/icon.ico"
+          - os: ubuntu-22.04
+            artifact_name: proxmox-health-linux
+            pyinstaller_name: proxmox-health
+            add_data_flag: "ui:ui"
+            icon_flag: ""
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install deps
+          python-version: '3.12'
+
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-cursor0 libxcb-xinerama0
+
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pyyaml
-      - name: Check syntax
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build with PyInstaller
+        shell: bash
         run: |
-          python -m compileall -q main.py api.py web_server.py core modules
+          pyinstaller main.py \
+            --add-data "${{ matrix.add_data_flag }}" \
+            --add-data "assets:assets" \
+            ${{ matrix.icon_flag }} \
+            --hidden-import proxmoxer.backends.https \
+            --hidden-import clr \
+            --hidden-import pythonnet \
+            --hidden-import clr_loader \
+            --onefile \
+            --name "${{ matrix.pyinstaller_name }}"
+
+      - name: Copy config example
+        shell: bash
+        run: |
+          cp config.example.yaml dist/config.yaml
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: |
+            dist/${{ matrix.pyinstaller_name }}
+            dist/config.yaml
+
+  release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/proxmox-health-windows.exe/proxmox-health.exe
+            artifacts/proxmox-health-linux/proxmox-health
+            artifacts/proxmox-health-windows.exe/config.yaml
+            artifacts/proxmox-health-linux/config.yaml
+          generate_release_notes: true
