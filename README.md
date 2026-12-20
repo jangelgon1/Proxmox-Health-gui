@@ -4,7 +4,8 @@
 
 **Monitorización de salud para clústeres Proxmox VE 9.x y Proxmox Backup Server**
 
-[![CI](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml)
+[![Build and Release](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml)
+# [![CI](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
@@ -12,7 +13,7 @@
 [![GUI](https://img.shields.io/badge/GUI-PyWebView%20%2B%20Qt-4fc3f7.svg)]()
 [![Web](https://img.shields.io/badge/web-FastAPI%20%2B%20API%20Key-009688.svg?logo=fastapi&logoColor=white)](web_server.py)
 [![Modules](https://img.shields.io/badge/modules-50%2B-orange.svg)](modules/)
-[![Build and Release](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml)
+
 
 <!-- Badges dinámicos (descomenta cuando publiques en GitHub y sustituye tu-usuario) -->
 <!--
