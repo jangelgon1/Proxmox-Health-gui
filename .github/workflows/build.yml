@@ -1,0 +1,137 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: proxmox-health-windows
+            pyinstaller_name: proxmox-health.exe
+            add_data_flag: "ui;ui"
+            icon_flag: "--icon assets/icon.ico"
+          - os: ubuntu-22.04
+            artifact_name: proxmox-health-linux
+            pyinstaller_name: proxmox-health
+            add_data_flag: "ui:ui"
+            icon_flag: ""
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Linux system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxcb-cursor0 libxcb-xinerama0
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            pip install pythonnet
+          fi
+        shell: bash
+
+      - name: Build with PyInstaller
+        shell: bash
+        run: |
+          ICON_FLAG=""
+          if [ -f assets/icon.ico ]; then
+            ICON_FLAG="--icon assets/icon.ico"
+          fi
+
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            ADD_DATA_UI="ui;ui"
+            ADD_DATA_ASSETS="assets;assets"
+          else
+            ADD_DATA_UI="ui:ui"
+            ADD_DATA_ASSETS="assets:assets"
+          fi
+
+          pyinstaller main.py \
+            --add-data "$ADD_DATA_UI" \
+            --add-data "$ADD_DATA_ASSETS" \
+            $ICON_FLAG \
+            --hidden-import proxmoxer.backends.https \
+            --hidden-import clr \
+            --hidden-import pythonnet \
+            --hidden-import clr_loader \
+            --onefile \
+            --name "${{ matrix.pyinstaller_name }}"
+
+      - name: Copy config example
+        shell: bash
+        run: cp config.example.yaml dist/config.yaml
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: |
+            dist/${{ matrix.pyinstaller_name }}
+            dist/config.yaml
+
+  release:
+    name: Publish Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Read app version from core/version.py
+        id: version
+        run: |
+          VERSION=$(python3 -c "import re; s=open('core/version.py').read(); m=re.search(r'APP_VERSION\s*=\s*[\"\']([^\"\']+)', s); print(m.group(1) if m else '0.0.0')")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Prepare release files
+        run: |
+          mkdir -p release
+          cp artifacts/proxmox-health-windows/proxmox-health.exe release/ || true
+          cp artifacts/proxmox-health-linux/proxmox-health release/ || true
+          cp artifacts/proxmox-health-windows/config.yaml release/config.yaml || true
+          ls -la release
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.version.outputs.version) }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.version.outputs.version) }}
+          prerelease: false
+          make_latest: true
+          generate_release_notes: true
+          overwrite_files: true
+          files: |
+            release/proxmox-health.exe
+            release/proxmox-health
+            release/config.yaml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
