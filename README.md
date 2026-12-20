@@ -12,6 +12,7 @@
 [![GUI](https://img.shields.io/badge/GUI-PyWebView%20%2B%20Qt-4fc3f7.svg)]()
 [![Web](https://img.shields.io/badge/web-FastAPI%20%2B%20API%20Key-009688.svg?logo=fastapi&logoColor=white)](web_server.py)
 [![Modules](https://img.shields.io/badge/modules-50%2B-orange.svg)](modules/)
+[![Build and Release](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml)
 
 <!-- Badges dinámicos (descomenta cuando publiques en GitHub y sustituye tu-usuario) -->
 <!--
