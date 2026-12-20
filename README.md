@@ -5,7 +5,7 @@
 **Monitorización de salud para clústeres Proxmox VE 9.x y Proxmox Backup Server**
 
 [![Build and Release](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/build.yml)
-# [![CI](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml)
+// [![CI](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml/badge.svg)](https://github.com/jangelgon1/Proxmox-Health-gui/actions/workflows/ci.yml)//
 [![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
